@@ -62,3 +62,7 @@ instead:
    The app picks it up within a minute.
 
 Every comic is also logged there with its quality scores and 👍/👎 feedback.
+
+## License
+
+Code: MIT, see [LICENSE](LICENSE). Fonts in `assets/fonts/` keep their own SIL Open Font License, included next to each font.
