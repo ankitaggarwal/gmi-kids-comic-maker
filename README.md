@@ -3,6 +3,8 @@
 Turn a short story into a finished comic book. Write a few sentences, pick an art style and a length,
 and get lettered comic pages plus a PDF. Built on AI models from [GMI Cloud](https://www.gmicloud.ai/).
 
+**Try it:** https://comics.46-225-173-254.sslip.io
+
 ## How it works
 
 1. **Script.** An LLM turns the story into a comic script: characters, panels and dialogue.
