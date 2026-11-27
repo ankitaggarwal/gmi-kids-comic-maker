@@ -1,0 +1,14 @@
+# Fly.io image: same app as Dockerfile, plus an entrypoint that runs the API and the website together.
+FROM python:3.11-slim
+WORKDIR /app
+ENV PYTHONUNBUFFERED=1 PYTHONIOENCODING=utf-8
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY comic/ comic/
+COPY assets/ assets/
+COPY prompts/ prompts/
+COPY web/ web/
+COPY api.py web.py make_comic.py check_models.py prompts_sync.py ./
+COPY fly/start.sh /start.sh
+RUN useradd --uid 1000 --no-create-home --shell /usr/sbin/nologin app
+CMD ["/start.sh"]

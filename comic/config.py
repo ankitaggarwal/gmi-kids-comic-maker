@@ -50,7 +50,7 @@ GLOBAL_DAILY_PANEL_LIMIT = int(os.getenv("GLOBAL_DAILY_PANEL_LIMIT", "400"))  # 
 IP_DAILY_PANEL_LIMIT = int(os.getenv("IP_DAILY_PANEL_LIMIT", "160"))          # per network (offices share an IP)
 MAX_ACTIVE_COMICS = int(os.getenv("MAX_ACTIVE_COMICS", "3"))                  # generated in parallel; rest queue
 MAX_STORY_CHARS = 3000
-DATA_DIR = ROOT / "data"
+DATA_DIR = Path(os.getenv("DATA_DIR") or ROOT / "data")
 
 # Braintrust: prompt versioning + tracing (optional; without a key, prompts come from prompts/*.json)
 BRAINTRUST_API_KEY = os.getenv("BRAINTRUST_API_KEY", "").strip()
@@ -59,7 +59,7 @@ BRAINTRUST_PROMPT_ENV = os.getenv("BRAINTRUST_PROMPT_ENV", "production").strip()
 PROMPT_CACHE_SECONDS = int(os.getenv("PROMPT_CACHE_SECONDS", "60"))
 PROMPTS_DIR = ROOT / "prompts"
 
-OUTPUT_DIR = ROOT / "outputs"
+OUTPUT_DIR = Path(os.getenv("OUTPUT_DIR") or ROOT / "outputs")
 FONT_DIALOGUE = ROOT / "assets" / "fonts" / "ComicNeue-Bold.ttf"
 FONT_TITLE = ROOT / "assets" / "fonts" / "Bangers-Regular.ttf"
 

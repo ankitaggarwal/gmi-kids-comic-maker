@@ -72,7 +72,11 @@ def _verify(cookie: str | None) -> str | None:
 
 
 def client_ip(request: Request) -> str:
-    # A reverse proxy in front sets X-Forwarded-For to the real client address.
+    # Fly.io sets Fly-Client-IP itself, so a visitor cannot fake it (X-Forwarded-For can be faked).
+    fly = request.headers.get("fly-client-ip", "").strip()
+    if fly:
+        return fly[:64]
+    # Other reverse proxies set X-Forwarded-For to the real client address.
     fwd = request.headers.get("x-forwarded-for", "")
     return (fwd.split(",")[0].strip() or (request.client.host if request.client else "unknown"))[:64]
 

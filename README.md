@@ -66,3 +66,9 @@ Every comic is also logged there with its quality scores and 👍/👎 feedback.
 ## License
 
 Code: MIT, see [LICENSE](LICENSE). Fonts in `assets/fonts/` keep their own SIL Open Font License, included next to each font.
+
+## Deploy (Fly.io)
+
+Every push to `main` deploys to Fly.io through `.github/workflows/fly-deploy.yml` (needs the `FLY_API_TOKEN`
+repo secret). `fly.toml` runs the API and the website on one machine, keeps comics and usage limits on a
+volume, and sets the spend limits. Secrets are set once with `fly secrets set`; see `.env.example` for the names.

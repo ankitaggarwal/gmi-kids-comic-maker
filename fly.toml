@@ -1,0 +1,39 @@
+# Fly.io config. Secrets (GMI_API_KEY, WEB_SECRET, API_TOKEN, API_TOKENS) are set with `fly secrets set`.
+app = "gmi-kids-comic-maker"
+primary_region = "sin"
+
+[build]
+  dockerfile = "Dockerfile.fly"
+
+[env]
+  DATA_DIR = "/app/var/data"
+  OUTPUT_DIR = "/app/var/outputs"
+  API_URL = "http://127.0.0.1:8000"
+  WEB_COOKIE_SECURE = "true"
+  # Spend limits, in panels (one panel costs about $0.05-0.10).
+  DAILY_PANEL_LIMIT = "24"
+  IP_DAILY_PANEL_LIMIT = "60"
+  GLOBAL_DAILY_PANEL_LIMIT = "100"
+  MAX_ACTIVE_COMICS = "2"
+
+[[mounts]]
+  source = "comic_data"
+  destination = "/app/var"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    grace_period = "20s"
+    interval = "30s"
+    timeout = "5s"
+    method = "GET"
+    path = "/healthz"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "1gb"
