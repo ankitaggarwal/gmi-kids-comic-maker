@@ -1,0 +1,13 @@
+{
+  "slug": "comic-character-sheet",
+  "name": "Character sheet image prompt",
+  "description": "Text sent to the IMAGE model to draw the character reference sheet. Vars: style, count, characters. (model field is informational; the image model is set in the app config.)",
+  "model": "google/gemini-3.8-flash",
+  "params": {},
+  "messages": [
+    {
+      "role": "user",
+      "content": "{{{style}}}. Character design reference sheet on a plain white background. {{count}} character(s) standing side by side in a row, full body, front view, evenly spaced, not overlapping, neutral pose. {{{characters}}} Absolutely no text, no letters, no words, no speech bubbles, no captions, no signature, no watermark. No borders, no frames, no gutters, no split or multiple panels. Correct anatomy, natural hands with five fingers, clean detailed illustration, high quality."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "slug": "comic-panel-image",
+  "name": "Panel image prompt",
+  "description": "Text sent to the IMAGE model for each panel (character sheet attached as reference). Vars: style, panel_desc. (model field is informational.)",
+  "model": "google/gemini-3.8-flash",
+  "params": {},
+  "messages": [
+    {
+      "role": "user",
+      "content": "{{{style}}}. One single continuous scene, a full-bleed illustration that fills the entire image edge to edge. {{{panel_desc}}} The characters must look exactly like the characters in the reference image (same face, hair, colors and outfit), each appearing only once. Show every character's face clearly. Absolutely no text, no letters, no words, no speech bubbles, no captions, no signature, no watermark. No borders, no frames, no gutters, no split or multiple panels. Correct anatomy, natural hands with five fingers, clean detailed illustration, high quality."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ComicCraft</title>
+  <meta name="description" content="Turn your story into a finished comic book in minutes.">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css?v=1">
+  <script src="/static/app.js?v=1" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/" aria-label="ComicCraft home">
+      <span class="brand-mark" aria-hidden="true">💥</span><span class="brand-name">ComicCraft</span>
+    </a>
+    <nav class="nav">
+      <a href="#/" data-nav="create">Create</a>
+      <a href="#/mine" data-nav="mine">My comics</a>
+    </nav>
+    <span class="usage" id="usage" title="Panels you can still create today"></span>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div id="modal-body"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <noscript><p class="noscript">ComicCraft needs JavaScript to run.</p></noscript>
+</body>
+</html>

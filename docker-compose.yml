@@ -1,0 +1,49 @@
+name: comic-maker
+
+# Two containers from one image:
+#   api - does all the generation and holds the API keys; not published, only `web` can reach it
+#   web - the website, on http://localhost:8080
+services:
+  api:
+    build: .
+    command: ["uvicorn", "api:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
+    restart: unless-stopped
+    env_file: .env
+    expose: ["8000"]
+    networks: [internal]
+    volumes:
+      - ./outputs:/app/outputs       # generated comics
+      - ./data:/app/data             # usage limits + comic ownership database
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/v1/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging: &logging
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+  web:
+    build: .
+    command: ["uvicorn", "web:app", "--host", "0.0.0.0", "--port", "8080", "--no-access-log"]
+    restart: unless-stopped
+    depends_on:
+      api: { condition: service_healthy }
+    environment:                     # the website never gets the GMI / Braintrust keys
+      API_URL: http://api:8000
+      API_TOKEN: ${WEB_API_TOKEN}
+      WEB_SECRET: ${WEB_SECRET}
+      WEB_COOKIE_SECURE: ${WEB_COOKIE_SECURE:-true}
+    ports: ["127.0.0.1:8080:8080"]
+    networks: [internal]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging: *logging
+
+networks:
+  internal: {}
